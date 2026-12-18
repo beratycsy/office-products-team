@@ -8,7 +8,7 @@ For a user with relevant set R and a list of five products:
 
 - **Precision@5** = hits / 5.
 - **Recall@5** = hits / |R|.
-- **AP@5** = average of precision at each rank where a hit occurs, divided by min(|R|, 5). **MAP@5** is the mean over users (`protocol.json`, `metrics`).
+- **AP@5** = sum of the precision values at the ranks where a hit occurs, divided by min(|R|, 5). **MAP@5** is the mean over users (`protocol.json`, `metrics`).
 
 All three are user means. A user without a hit contributes 0, which is why the values are small (about 0.005 in Table VIII).
 
@@ -27,8 +27,8 @@ Why the numbers differ:
 
 1. **Different users.** The global test keeps only users with a liked training item and a relevant test item inside the known catalogue. 88,168 users have a relevant test review, 65,898 stay. Table IX is therefore not a subset-comparable version of Table VIII; it describes another group.
 2. **Different catalogue.** The global model has never seen products whose first review falls after the cutoff, so it can neither recommend them nor be credited for them. 139,962 positive test reviews fall on such products and are not scored. This is the 65,862-product catalogue.
-3. **No look-ahead.** In the per-user split one user's training data can be newer than another user's test data. The global split removes this, so it is the harder and more realistic setting, and the TF-IDF weights and popularity counts are fitted on the global training part only.
-4. **Popularity gets relatively stronger.** What was trending before the cutoff is a better guess for the period after it, so the advantage of the content model shrinks from about 2.1 times to about 1.08 times.
+3. **No look-ahead.** In the per-user split one user's training data can be newer than another user's test data. The global split removes this, so it is the harder and more realistic setting, and the TF-IDF weights and popularity counts are fitted on the global training part only. A bias remains, though: the 5-core filter of Task 1 uses the full review history before the split (a user's fifth review may fall in the test period and still decide whether the user is kept), so temporal selection bias is still possible in both tests.
+4. **Popularity is relatively stronger (possible explanation).** The content model's MAP@5 relative to Popularity falls from about 2.1 times to about 1.08 times. One plausible reason is that products popular before the cutoff are a better guess for the period after it. We did not test this, and the other differences above (users, catalogue) may also contribute.
 
 The GUI serves the per-user model (77,551 products), not the global one.
 
