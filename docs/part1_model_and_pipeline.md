@@ -39,10 +39,17 @@ Files: `recommender.py`, `pipeline.py`, `requirements.txt` (all in `task2a_model
 - Lists can be very homogeneous (many listings of nearly the same product).
 - Absolute scores are low: Precision@5 is about 0.5%. The comparison with Random and Popularity is the meaningful result (Part 3).
 
+## Three points that are often asked
+
+- **Training vocabulary.** `fit_tfidf` learns the vocabulary and the IDF weights only from products that occur in the training interactions (77,145 of 77,551 products). All products are then transformed with this vocabulary, so a word that appears only in test-period products cannot influence the model. `test_vocabulary_is_learned_from_training_products_only` checks this.
+- **Zero profile.** The profile is the weighted sum of the vectors of the liked training products. It is zero when a user has no liked training product (1,589 users) or when all liked products have empty text vectors (no such user in the data). Then no similarity can be computed, so `recommend_top_5` raises `ValueError` and the GUI shows a warning instead of an invented list. `test_zero_profile_and_unknown_user` checks this.
+- **Why the popularity blend and MMR stayed exploratory.** Both were run on the validation split only, after the main selection. The popularity blend raised validation MAP@5 but lowered catalogue coverage (81.7% to 56.6%), its best weight was at the edge of the tested range, and it would no longer be a purely content-based model. MMR changes the descending order of the cosine scores that the GUI displays. Neither was evaluated on the test set, so the deployed model stays the 180-day profile.
+
 ## Check it yourself
 
 ```powershell
-cd task-2_onur
-python -m pip install -r requirements.txt
-python test_unit.py        # 15 checks on synthetic data, no Task 1 files needed
+python -m pip install -r task2a_modeling/requirements.txt
+python -m pytest task2a_modeling/test_unit.py task2a_modeling/test_profile_ranking.py -v
 ```
+
+`test_unit.py` (15 checks) and `test_profile_ranking.py` (6 checks) use synthetic data, no Task 1 files needed. `test_profile_ranking.py` builds one user with a recent 4-star item and a 180-day-old 5-star item with orthogonal vectors and checks the weights 4 and 2.5, the cosine order, the exclusion of seen items and catalogue order for ties.
