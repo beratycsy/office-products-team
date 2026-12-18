@@ -1,0 +1,38 @@
+{
+  "train_interactions": 1440702,
+  "test_interactions": 360176,
+  "last_train_utc": "2021-08-10T16:08:23.586000+00:00",
+  "first_test_utc": "2021-08-10T16:12:23.790000+00:00",
+  "known_products": 65862,
+  "tfidf_fitted_products": 65862,
+  "test_interactions_on_unknown_products": 153670,
+  "relevant_test_interactions": 311259,
+  "relevant_test_interactions_on_unknown_products": 139962,
+  "users_with_relevant_test_items": 88168,
+  "eligible_users": 65898,
+  "test_interactions_also_in_original_test": 174512,
+  "map_difference_vs_popularity": {
+    "delta": 0.0003501834484944746,
+    "low": -0.00019733129715565325,
+    "high": 0.0008976981941446025,
+    "users_better": 970,
+    "users_worse": 728
+  },
+  "data": {
+    "interactions.csv": {
+      "sha256": "2924c87a380dd15c2c4709837b483d3211a4476e07916ed8af973db7654ea240",
+      "matches_verified_task1": true
+    },
+    "cleaned_products.csv": {
+      "sha256": "4a05926a27e4bbbd906caaacdf1a35a4f7536d20f998bcb88bf75c455e5f5c14",
+      "matches_verified_task1": true
+    }
+  },
+  "runtime": {
+    "python": "3.12.14",
+    "numpy": "2.4.6",
+    "pandas": "3.1.1",
+    "scipy": "1.17.1",
+    "scikit_learn": "1.9.1"
+  }
+}

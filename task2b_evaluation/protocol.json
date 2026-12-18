@@ -1,0 +1,80 @@
+{
+  "name": "task2_v3",
+  "written": "2026-12-01, before any task2_v3 score was computed",
+  "history_note": "The validation split was already used once to select the 180-day half-life, and the outer test set was already inspected twice (first content-based model and the 180-day model). Gains of a new selection on validation are likely optimistic and a test result is not an unbiased estimate.",
+
+  "data_sha256": {
+    "interactions.csv": "2924c87a380dd15c2c4709837b483d3211a4476e07916ed8af973db7654ea240",
+    "cleaned_products.csv": "4a05926a27e4bbbd906caaacdf1a35a4f7536d20f998bcb88bf75c455e5f5c14"
+  },
+
+  "unchanged_definitions": {
+    "outer_split": "per user chronological, train = floor(0.8 n) clipped to [1, n-1], ties by parent_asin",
+    "inner_split": "the same rule applied to each user's outer training history only",
+    "eligible_users": ">=1 item rated >=4 in the held-out part and >=1 item rated >=4 in the training part of that split; identical for every configuration; zero profiles stay in and score 0",
+    "candidates": "full catalogue minus the user's training items of that split",
+    "relevance_threshold": 4,
+    "top_k": 5,
+    "metrics": "Precision@5, Recall@5, AP@5 with denominator min(|R|, 5); user means",
+    "tie_break": "score descending, then ascending catalogue row index",
+    "tfidf": {"ngram_range": [1, 2], "max_features": 50000, "min_df": 3, "sublinear_tf": true, "fit_on": "products in the training interactions of that split"}
+  },
+
+  "reference": {
+    "id": "h180_profile_b0",
+    "half_life_days": 180,
+    "scoring": "profile",
+    "beta": 0.0,
+    "expected_validation": {"Precision@5": 0.005223250190952638, "Recall@5": 0.019611661670094135, "MAP@5": 0.011308038220877824, "users_evaluated": 197693},
+    "gate": "The reference is re-computed first. Its per-user AP@5 must equal reference/validation_ap_180d.npy exactly on the same users. Otherwise the run stops."
+  },
+
+  "definitions": {
+    "weights": "liked items (rating >= 4): w = rating * 2^(-age/H), age in days from the user's most recent liked training item. Values below the smallest normal float32 are set to that value (only relevant for very short half-lives; no effect at H = 180).",
+    "scoring_profile": "cosine between sum_i w_i x_i and the candidate vector",
+    "scoring_max": "max_i(w_i * cos(x_i, x_j)) / max_i w_i over liked items i",
+    "scoring_top3": "sum of the three largest w_i * cos(x_i, x_j) divided by the sum of the three largest w_i (all liked items if fewer than three)",
+    "rocchio": "score = positive score - beta * cos(n_u, x_j). n_u = sum over training items rated <= 2 of 2^(-age/H) * x_i, H = the half-life of the model, no rating weight, no clipping. Users without such an item keep the positive score unchanged."
+  },
+
+  "main_selection": {
+    "primary_metric": "MAP@5",
+    "stages_in_order": [
+      {"stage": 1, "name": "half_life", "candidates": {"half_life_days": [30, 90, 365, 730]}, "fixed": "scoring and beta of the incumbent"},
+      {"stage": 2, "name": "multi_interest", "candidates": {"scoring": ["max", "top3"]}, "fixed": "half-life and beta of the incumbent"},
+      {"stage": 3, "name": "negative_feedback", "candidates": {"beta": [0.1, 0.25, 0.5]}, "fixed": "half-life and scoring of the incumbent"}
+    ],
+    "start_incumbent": "reference",
+    "family_size_m": 9,
+    "family_alpha": 0.05,
+    "interval": "paired normal-approximation interval of the mean per-user AP@5 difference, two-sided level alpha/m (Bonferroni)",
+    "stage_rule": "A candidate passes if its interval against the incumbent of its stage lies entirely above zero. The passing candidate with the highest MAP@5 becomes the incumbent; if none passes, the incumbent stays.",
+    "final_safeguard": "If the final incumbent differs from the reference, its interval against the reference (same level) must also lie entirely above zero; otherwise the reference is kept.",
+    "no_additions": "No configuration is added or changed after scores have been seen."
+  },
+
+  "popularity_experiment": {
+    "status": "separate experiment, validation only, never part of the main model",
+    "applied_to": "the final content model of the main selection",
+    "popularity": "p_j = log(1 + c_j) / max_k log(1 + c_k), c_j = number of training interactions of item j in that split",
+    "score": "(1 - alpha) * s_j / max_k s_k + alpha * p_j, max over the user's unseen candidates (the similarity part is 0 if that maximum is not positive)",
+    "alphas": [0.05, 0.1, 0.2, 0.3, 0.5],
+    "family_size_m": 5,
+    "family_alpha": 0.05,
+    "compared_with": "the final content model"
+  },
+
+  "mmr_experiment": {
+    "status": "descriptive trade-off analysis, validation only, never part of the model (it breaks the descending-similarity order that the interface relies on)",
+    "applied_to": "the final content model of the main selection",
+    "candidate_pool": 100,
+    "relevance": "content score divided by the user's highest content score in the pool",
+    "rule": "first item = highest score; then argmax lambda * relevance - (1 - lambda) * max cosine to the already chosen items; ties by catalogue row index",
+    "lambdas": [0.9, 0.7, 0.5],
+    "sanity_check": "lambda = 1.0 must reproduce the content model's lists",
+    "measures": ["Precision@5", "Recall@5", "MAP@5", "intra-list diversity = 1 - mean pairwise cosine of the five items", "catalogue coverage", "distinct category paths per list"],
+    "intervals": "95% paired intervals, uncorrected, descriptive"
+  },
+
+  "test_evaluation": "Only the selected main content model is evaluated on the outer test set, once. If the reference is kept, that run is a reproduction of the already published 180-day result and is labelled as such. Popularity and MMR are not run on the test set. No tuning after the test run."
+}

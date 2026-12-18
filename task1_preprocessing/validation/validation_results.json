@@ -1,0 +1,25 @@
+{
+  "checks": {
+    "csv_counts_equal_database": true,
+    "metadata_join_cardinality_preserved": true,
+    "required_identifiers_present": true,
+    "unique_user_product_pairs": true,
+    "valid_ratings": true,
+    "nonempty_product_text": true,
+    "unique_product_rows": true,
+    "product_count_matches": true,
+    "text_consistent_with_product_table": true,
+    "minimum_user_degree_5": true,
+    "minimum_product_degree_5": true,
+    "count_csv_consistent": true,
+    "audit_csv_matches_database": true,
+    "latex_counts_match_csv": true
+  },
+  "all_passed": true,
+  "interactions": 1800878,
+  "users": 223308,
+  "products": 77551,
+  "minimum_user_degree": 5,
+  "minimum_product_degree": 5,
+  "small_result_warning": false
+}

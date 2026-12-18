@@ -1,0 +1,9 @@
+# Keep line endings stable: protocol.json, recommender.py and the artifacts are
+# verified by SHA-256 (MANIFEST.sha256, protocol.json), so they must not be
+# rewritten by CRLF conversion on Windows.
+* -text
+*.png binary
+*.npz binary
+*.npy binary
+*.pdf binary
+*.joblib binary

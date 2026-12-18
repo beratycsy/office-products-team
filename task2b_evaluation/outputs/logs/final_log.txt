@@ -1,0 +1,35 @@
+22:08:45  selected configuration: h180_profile_b0
+22:09:26  train=1,362,168 test=438,710 eligible=202,548
+22:11:45  Random: Precision@5=0.000020 Recall@5=0.000052 MAP@5=0.000028 [138s]
+22:14:14  Popularity: Precision@5=0.002423 Recall@5=0.007072 MAP@5=0.004234 [149s]
+22:18:06  Content-based (profile, half-life 180 d): Precision@5=0.005059 Recall@5=0.015142 MAP@5=0.008883 [232s]
+22:18:06  running checks ...
+22:19:28  {
+  "checks": {
+    "users_with_liked_train_item_checked": 221719,
+    "supported_users_with_5_distinct_unseen": 221719,
+    "zero_vector_profile_users": 0,
+    "users_without_liked_train_item_raise_ValueError": 1589,
+    "unknown_user_raises_KeyError": true,
+    "gui_call_equals_evaluation_list_users": 500,
+    "lowest_score_in_those_lists": 0.13684849441051483,
+    "batch_size_invariance_users": 500,
+    "single_user_latency_ms": 5.131807999996454
+  },
+  "comparison": {
+    "published_180d": {
+      "Precision@5": 0.0050585540217627,
+      "Recall@5": 0.0151420571234088,
+      "MAP@5": 0.0088827147693934
+    },
+    "relative_change_vs_180d": {
+      "Precision@5": 8.659739592076221e-15,
+      "Recall@5": 6.439293542825908e-15,
+      "MAP@5": 9.547918011776346e-15
+    },
+    "random_reproduced": true,
+    "popularity_reproduced": true,
+    "reference_reproduced": true
+  }
+}
+22:19:28  done in 643s

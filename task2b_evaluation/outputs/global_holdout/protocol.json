@@ -1,0 +1,26 @@
+{
+  "split": "oldest floor(0.8*N) interactions globally; ties by user_id then parent_asin",
+  "catalogue": "products with an interaction in the global training partition",
+  "eligibility": "liked training history and >=1 positively rated test item in this catalogue",
+  "cutoff": 5,
+  "model": {
+    "half_life_days": 180,
+    "scoring": "profile",
+    "beta": 0.0
+  },
+  "comparisons": [
+    "Random",
+    "Popularity",
+    "Content-based (180 days)"
+  ],
+  "seed": 42,
+  "preprocessing_limit": "Task 1 5-core catalogue was filtered using the full review history.",
+  "dataset_limit": "Fresh split on the same previously studied Task 1 snapshot.",
+  "source_sha256": "0745d1e771aada80a41c2da27fc12339c2005bcc26d348acbecabf8c356522af",
+  "task2_source_sha256": {
+    "protocol.json": "2693257accea9664d22651137fc1b638912d130d90290cc1b11c0c0ccbd47672",
+    "recommender.py": "4b2186fa322843419bd73eb8e4dfe31d9f3ae54ec157f1424ef35b0c7413d3dc",
+    "pipeline.py": "c2290f9e65d9562c3dca8521b6ea3e3497055d1f7ce734ae6c8ad8022d4d82a9",
+    "run_validation.py": "a52da10952acccd4c1724859b9085dfd0d60c6360ad937e56203422ee1ad4fba"
+  }
+}

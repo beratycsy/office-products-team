@@ -1,0 +1,102 @@
+population,metric,count,action
+metadata,author_absent,700811,Observed on raw parsed records; categories may overlap across fields
+metadata,author_empty,0,Observed on raw parsed records; categories may overlap across fields
+metadata,author_null,8258,Observed on raw parsed records; categories may overlap across fields
+metadata,average_rating_absent,0,Observed on raw parsed records; categories may overlap across fields
+metadata,average_rating_empty,0,Observed on raw parsed records; categories may overlap across fields
+metadata,average_rating_null,0,Observed on raw parsed records; categories may overlap across fields
+metadata,bought_together_absent,0,Observed on raw parsed records; categories may overlap across fields
+metadata,bought_together_empty,0,Observed on raw parsed records; categories may overlap across fields
+metadata,bought_together_null,710503,Observed on raw parsed records; categories may overlap across fields
+metadata,categories_absent,0,Observed on raw parsed records; categories may overlap across fields
+metadata,categories_empty,75657,Observed on raw parsed records; categories may overlap across fields
+metadata,categories_null,0,Observed on raw parsed records; categories may overlap across fields
+metadata,description_absent,0,Observed on raw parsed records; categories may overlap across fields
+metadata,description_empty,288566,Observed on raw parsed records; categories may overlap across fields
+metadata,description_null,0,Observed on raw parsed records; categories may overlap across fields
+metadata,details_absent,0,Observed on raw parsed records; categories may overlap across fields
+metadata,details_empty,10348,Observed on raw parsed records; categories may overlap across fields
+metadata,details_null,0,Observed on raw parsed records; categories may overlap across fields
+metadata,duplicate_parent_excess,0,First source line wins deterministically
+metadata,duplicate_parent_groups,0,"First source line wins, including if later text is richer"
+metadata,exact_duplicate_excess,0,Canonical full-record equality verified; retain earliest source line
+metadata,features_absent,0,Observed on raw parsed records; categories may overlap across fields
+metadata,features_empty,159860,Observed on raw parsed records; categories may overlap across fields
+metadata,features_null,0,Observed on raw parsed records; categories may overlap across fields
+metadata,images_absent,0,Observed on raw parsed records; categories may overlap across fields
+metadata,images_empty,3266,Observed on raw parsed records; categories may overlap across fields
+metadata,images_null,0,Observed on raw parsed records; categories may overlap across fields
+metadata,main_category_absent,0,Observed on raw parsed records; categories may overlap across fields
+metadata,main_category_empty,0,Observed on raw parsed records; categories may overlap across fields
+metadata,main_category_null,23944,Observed on raw parsed records; categories may overlap across fields
+metadata,malformed_lines,0,Excluded; no fabricated values
+metadata,missing_parent_id,0,Exclude metadata without join key
+metadata,parent_asin_absent,0,Observed on raw parsed records; categories may overlap across fields
+metadata,parent_asin_empty,0,Observed on raw parsed records; categories may overlap across fields
+metadata,parent_asin_null,0,Observed on raw parsed records; categories may overlap across fields
+metadata,parsed_records,710503,Successfully parsed JSON objects
+metadata,price_absent,0,Observed on raw parsed records; categories may overlap across fields
+metadata,price_empty,0,Observed on raw parsed records; categories may overlap across fields
+metadata,price_null,424139,Observed on raw parsed records; categories may overlap across fields
+metadata,rating_number_absent,0,Observed on raw parsed records; categories may overlap across fields
+metadata,rating_number_empty,0,Observed on raw parsed records; categories may overlap across fields
+metadata,rating_number_null,0,Observed on raw parsed records; categories may overlap across fields
+metadata,source_lines,710503,Read-only streaming ingestion
+metadata,store_absent,0,Observed on raw parsed records; categories may overlap across fields
+metadata,store_empty,0,Observed on raw parsed records; categories may overlap across fields
+metadata,store_null,12251,Observed on raw parsed records; categories may overlap across fields
+metadata,subtitle_absent,700811,Observed on raw parsed records; categories may overlap across fields
+metadata,subtitle_empty,0,Observed on raw parsed records; categories may overlap across fields
+metadata,subtitle_null,2062,Observed on raw parsed records; categories may overlap across fields
+metadata,title_absent,0,Observed on raw parsed records; categories may overlap across fields
+metadata,title_empty,35,Observed on raw parsed records; categories may overlap across fields
+metadata,title_null,0,Observed on raw parsed records; categories may overlap across fields
+metadata,videos_absent,0,Observed on raw parsed records; categories may overlap across fields
+metadata,videos_empty,505312,Observed on raw parsed records; categories may overlap across fields
+metadata,videos_null,0,Observed on raw parsed records; categories may overlap across fields
+products,empty_cleaned_text_products,0,"Exclude, then repeat iterative 5-core"
+reviews,asin_absent,0,Observed on raw parsed records; categories may overlap across fields
+reviews,asin_empty,0,Observed on raw parsed records; categories may overlap across fields
+reviews,asin_null,0,Observed on raw parsed records; categories may overlap across fields
+reviews,empty_cleaned_text_interactions,0,Exclude before final degree validation
+reviews,exact_duplicate_excess,130590,Canonical full-record equality verified; retain earliest source line
+reviews,exact_duplicates_removed_after_validity,130590,Remove full-record duplicates
+reviews,helpful_vote_absent,0,Observed on raw parsed records; categories may overlap across fields
+reviews,helpful_vote_empty,0,Observed on raw parsed records; categories may overlap across fields
+reviews,helpful_vote_null,0,Observed on raw parsed records; categories may overlap across fields
+reviews,images_absent,0,Observed on raw parsed records; categories may overlap across fields
+reviews,images_empty,12149163,Observed on raw parsed records; categories may overlap across fields
+reviews,images_null,0,Observed on raw parsed records; categories may overlap across fields
+reviews,invalid_or_missing_timestamp,0,Do not invent dates; null dates sort last; out-of-range values retained and audited
+reviews,invalid_rating,1,Exclude; valid ratings are integer stars 1 to 5
+reviews,left_join_row_count,12689348,Asserted equal to latest-interaction row count
+reviews,malformed_lines,0,Excluded; no fabricated values
+reviews,missing_required_ids,0,Exclude
+reviews,older_or_tied_interactions_removed,25773,Keep latest; source-row tie break
+reviews,parent_asin_absent,0,Observed on raw parsed records; categories may overlap across fields
+reviews,parent_asin_empty,0,Observed on raw parsed records; categories may overlap across fields
+reviews,parent_asin_null,0,Observed on raw parsed records; categories may overlap across fields
+reviews,parsed_records,12845712,Successfully parsed JSON objects
+reviews,rating_absent,0,Observed on raw parsed records; categories may overlap across fields
+reviews,rating_empty,0,Observed on raw parsed records; categories may overlap across fields
+reviews,rating_null,0,Observed on raw parsed records; categories may overlap across fields
+reviews,raw_repeated_user_product_excess,156363,Raw excess before exclusions and exact duplicate removal
+reviews,repeated_user_product_groups,23010,Retain latest timestamp; ties retain earliest source line
+reviews,source_lines,12845712,Read-only streaming ingestion
+reviews,text_absent,0,Observed on raw parsed records; categories may overlap across fields
+reviews,text_empty,679,Observed on raw parsed records; categories may overlap across fields
+reviews,text_null,0,Observed on raw parsed records; categories may overlap across fields
+reviews,timestamp_absent,0,Observed on raw parsed records; categories may overlap across fields
+reviews,timestamp_empty,0,Observed on raw parsed records; categories may overlap across fields
+reviews,timestamp_null,0,Observed on raw parsed records; categories may overlap across fields
+reviews,title_absent,0,Observed on raw parsed records; categories may overlap across fields
+reviews,title_empty,0,Observed on raw parsed records; categories may overlap across fields
+reviews,title_null,0,Observed on raw parsed records; categories may overlap across fields
+reviews,unmatched_metadata_interactions,0,Exclude: no product content available
+reviews,unmatched_metadata_products,0,Exclude: no product content available
+reviews,user_id_absent,0,Observed on raw parsed records; categories may overlap across fields
+reviews,user_id_empty,0,Observed on raw parsed records; categories may overlap across fields
+reviews,user_id_null,0,Observed on raw parsed records; categories may overlap across fields
+reviews,verified_purchase_absent,0,Observed on raw parsed records; categories may overlap across fields
+reviews,verified_purchase_empty,0,Observed on raw parsed records; categories may overlap across fields
+reviews,verified_purchase_null,0,Observed on raw parsed records; categories may overlap across fields

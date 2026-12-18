@@ -1,0 +1,55 @@
+{
+  "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "logical_cpus": 12,
+  "memory_total_bytes": 16766349312,
+  "memory_available_bytes": 9781702656,
+  "disk_free_bytes": 529617096704,
+  "duckdb_memory_limit": "2GB",
+  "duckdb_threads": 4,
+  "inputs": [
+    {
+      "name": "Office_Products.jsonl",
+      "size_bytes": 5776792834,
+      "mtime_ns": 1737072205000000000,
+      "sha256": "82cc49670098220a314d398ceff6434599b54c27af5fa00ab9c0b4af9d9d9011",
+      "magic_hex": "7b227261",
+      "actual_format": "uncompressed JSONL",
+      "first_record_field_types": {
+        "rating": "float",
+        "title": "str",
+        "text": "str",
+        "images": "list",
+        "asin": "str",
+        "parent_asin": "str",
+        "user_id": "str",
+        "timestamp": "int",
+        "helpful_vote": "int",
+        "verified_purchase": "bool"
+      }
+    },
+    {
+      "name": "meta_Office_Products.jsonl",
+      "size_bytes": 2146468843,
+      "mtime_ns": 1737066862000000000,
+      "sha256": "d9709095587ee34b2d5e639ca69de2a6fc8ab1953c467b86715e409c5ad78314",
+      "magic_hex": "7b226d61",
+      "actual_format": "uncompressed JSONL",
+      "first_record_field_types": {
+        "main_category": "str",
+        "title": "str",
+        "average_rating": "float",
+        "rating_number": "int",
+        "features": "list",
+        "description": "list",
+        "price": "float",
+        "images": "list",
+        "videos": "list",
+        "store": "str",
+        "categories": "list",
+        "details": "dict",
+        "parent_asin": "str",
+        "bought_together": "NoneType"
+      }
+    }
+  ]
+}

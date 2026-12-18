@@ -1,0 +1,98 @@
+{
+  "raw": {
+    "interactions": 12845712,
+    "users": 7613158,
+    "products": 710403
+  },
+  "final": {
+    "interactions": 1800878,
+    "users": 223308,
+    "products": 77551
+  },
+  "metadata_records": 710503,
+  "raw_timestamp_min_ms": 908165260000,
+  "raw_timestamp_max_ms": 1694551741607,
+  "raw_date_range_utc": [
+    "1998-10-12 04:07:40",
+    "2023-09-12 20:49:01.607"
+  ],
+  "final_date_range_utc": [
+    "1999-08-02 15:44:22",
+    "2023-09-09 15:15:13.298"
+  ],
+  "density": 0.00010399024668059834,
+  "retained_interaction_fraction": 0.14019292974963163,
+  "ratings": {
+    "raw": [
+      [
+        0.0,
+        1
+      ],
+      [
+        1.0,
+        1353519
+      ],
+      [
+        2.0,
+        589120
+      ],
+      [
+        3.0,
+        799194
+      ],
+      [
+        4.0,
+        1400675
+      ],
+      [
+        5.0,
+        8703203
+      ]
+    ],
+    "final": [
+      [
+        1.0,
+        82589
+      ],
+      [
+        2.0,
+        56096
+      ],
+      [
+        3.0,
+        107684
+      ],
+      [
+        4.0,
+        233045
+      ],
+      [
+        5.0,
+        1321464
+      ]
+    ]
+  },
+  "timestamp_unit": "Unix milliseconds; verified from primary dataset paper and local magnitude/range",
+  "text_length_summary": [
+    2,
+    136.0,
+    151.90642287011127,
+    9102
+  ],
+  "five_star_percent": {
+    "raw": 67.75181476900619,
+    "final": 73.37887408253086
+  },
+  "peak_years": {
+    "raw": {
+      "population": "raw",
+      "year": "2020",
+      "interactions": "1892087"
+    },
+    "final": {
+      "population": "final",
+      "year": "2019",
+      "interactions": "213686"
+    }
+  }
+}

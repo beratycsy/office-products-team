@@ -1,0 +1,7 @@
+# Launch the preview from task3_gui to apply this theme to Streamlit widgets.
+[theme]
+base = "light"
+primaryColor = "#0D1B2A"
+backgroundColor = "#F8FAFC"
+secondaryBackgroundColor = "#EEF3F7"
+textColor = "#0D1B2A"

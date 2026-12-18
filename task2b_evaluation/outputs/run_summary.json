@@ -1,0 +1,94 @@
+{
+  "interactions": 1800878,
+  "users": 223308,
+  "products": 77551,
+  "train_interactions": 1362168,
+  "test_interactions": 438710,
+  "relevant_test_interactions": 372134,
+  "relevant_test_interactions_on_items_absent_from_train": 2166,
+  "eligible_users": 202548,
+  "tfidf_shape": [
+    77551,
+    50000
+  ],
+  "tfidf_nnz": 10648431,
+  "tfidf_fit_items": 77145,
+  "selected_id": "h180_profile_b0",
+  "config": {
+    "half_life_days": 180,
+    "scoring": "profile",
+    "beta": 0.0
+  },
+  "is_reference": true,
+  "test_set_previously_inspected": true,
+  "catalog_coverage_first_5000_users": 0.2011063687122023,
+  "catalog_coverage_all_evaluated_users": 0.816159688463076,
+  "intra_list_diversity": 0.46130023207945486,
+  "distinct_categories_per_list": 1.7798842743448466,
+  "comparison": {
+    "published_180d": {
+      "Precision@5": 0.0050585540217627,
+      "Recall@5": 0.0151420571234088,
+      "MAP@5": 0.0088827147693934
+    },
+    "relative_change_vs_180d": {
+      "Precision@5": 8.659739592076221e-15,
+      "Recall@5": 6.439293542825908e-15,
+      "MAP@5": 9.547918011776346e-15
+    },
+    "random_reproduced": true,
+    "popularity_reproduced": true,
+    "reference_reproduced": true
+  },
+  "checks": {
+    "users_with_liked_train_item_checked": 221719,
+    "supported_users_with_5_distinct_unseen": 221719,
+    "zero_vector_profile_users": 0,
+    "users_without_liked_train_item_raise_ValueError": 1589,
+    "unknown_user_raises_KeyError": true,
+    "gui_call_equals_evaluation_list_users": 500,
+    "lowest_score_in_those_lists": 0.13684849441051483,
+    "batch_size_invariance_users": 500,
+    "single_user_latency_ms": 5.131807999996454
+  },
+  "data": {
+    "interactions.csv": {
+      "sha256": "2924c87a380dd15c2c4709837b483d3211a4476e07916ed8af973db7654ea240",
+      "matches_verified_task1": true
+    },
+    "cleaned_products.csv": {
+      "sha256": "4a05926a27e4bbbd906caaacdf1a35a4f7536d20f998bcb88bf75c455e5f5c14",
+      "matches_verified_task1": true
+    }
+  },
+  "runtime_seconds": {
+    "fit": 25.39216423034668,
+    "Random": 138.30310940742493,
+    "Popularity": 148.91205382347107,
+    "Content-based (profile, half-life 180 d)": 232.01919269561768,
+    "total": 642.4597821235657
+  },
+  "artifact_mb": {
+    "tfidf_vectorizer.joblib": 1.5686454772949219,
+    "tfidf_matrix.npz": 52.50822448730469,
+    "train_weights.npz": 6.618247985839844,
+    "train_seen.npz": 3.6381750106811523,
+    "index_maps.json": 7.850379943847656,
+    "product_display.csv": 18.334959030151367,
+    "model_config.json": 7.534027099609375e-05
+  },
+  "environment": {
+    "python": "3.11.7",
+    "numpy": "1.26.4",
+    "pandas": "2.1.4",
+    "scipy": "1.11.4",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0",
+    "matplotlib": "3.8.0",
+    "platform": "Windows-10-10.0.28000-SP0",
+    "processor": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD"
+  },
+  "threads": 6,
+  "seed": 42,
+  "finished_at": "2026-12-01T22:19:27"
+}

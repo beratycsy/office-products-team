@@ -1,0 +1,55 @@
+{
+  "interactions": 1800878,
+  "users": 223308,
+  "products": 77551,
+  "invalid_ratings": 0,
+  "missing_timestamps": 0,
+  "timestamp_range_ms": [
+    933608662000,
+    1694272513298
+  ],
+  "timestamp_range_utc": [
+    "1999-08-02 15:44:22",
+    "2023-09-09 15:15:13.298"
+  ],
+  "minimum_distinct_products_per_user": 5,
+  "minimum_distinct_users_per_product": 5,
+  "duplicate_pairs": 0,
+  "duplicate_product_ids": 0,
+  "unmatched_interactions": 0,
+  "empty_cleaned_text": 0,
+  "raw_counts": {
+    "interactions": 12845712,
+    "users": 7613158,
+    "products": 710403
+  },
+  "raw_metadata_rows": 710503,
+  "raw_derived_final_edge_differences": 0,
+  "stage_table_rows_verified": 22,
+  "plot_sources_verified": 4,
+  "pixel_matched_figures": [
+    "degree_distribution.png",
+    "product_text_lengths.png",
+    "rating_distribution.png",
+    "yearly_reviews.png"
+  ],
+  "sha256": {
+    "interactions.csv": "2924c87a380dd15c2c4709837b483d3211a4476e07916ed8af973db7654ea240",
+    "cleaned_products.csv": "4a05926a27e4bbbd906caaacdf1a35a4f7536d20f998bcb88bf75c455e5f5c14"
+  },
+  "source_fields_verified_against_raw_metadata": 77551,
+  "fixture": {
+    "interaction_rows": 25,
+    "users": 5,
+    "products": 5,
+    "launcher": "code/run_task1.ps1",
+    "resume_after_mtime_change": true,
+    "same_size_changed_input_rejected": true
+  },
+  "reviewed_code_sha256": {
+    "create_handoff.py": "1ee445a3bce6d44af07b4ed6d3bc2253908b56f12dd3b72e7d7591b918b1cf1b",
+    "requirements.txt": "de03b7988d8d736b78357eddb3c27f18d1180c5c94a6eee826de3fba3a01310e",
+    "run_task1.ps1": "a5836f8e8342c067ac79e66152f758c02c060cf8971583eb0579baee8c9d83d8",
+    "task1_preprocessing.py": "f2be5ba72668b21d4aeb1bc0c23427b69ba6835eedec6930f29aed5c8216004b"
+  }
+}

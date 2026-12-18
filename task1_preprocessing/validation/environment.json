@@ -1,0 +1,15 @@
+{
+  "packages": {
+    "duckdb": "2.0.1",
+    "nltk": "3.10.4",
+    "matplotlib": "3.11.2",
+    "psutil": "7.2.2",
+    "beautifulsoup4": "4.15.0"
+  },
+  "script_sha256": "170322a742b1bd51f6943ea5f7d7bbfb432d31812193f170658852ec763383e5",
+  "linguistic_resource_files": {
+    "nltk_data\\corpora\\stopwords.zip": "48c0e52d8b52546e827f53761fb30300c0ab94f70660d28bd65ba0a86270946b",
+    "nltk_data\\corpora\\wordnet.zip": "cbda5ea6eef7f36a97a43d4a75f85e07fccbb4f23657d27b4ccbc93e2646ab59",
+    "nltk_data\\taggers\\averaged_perceptron_tagger_eng.zip": "6025f530624335c67d6547d44757b357b4e79bae030a0383e9887a92c1718f0b"
+  }
+}

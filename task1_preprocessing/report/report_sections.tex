@@ -1,0 +1,77 @@
+% Include graphicx and url (or hyperref) in the IEEE paper preamble.
+\section{Dataset Description}
+We studied Office Products in Amazon Reviews 2023, a dataset introduced by Hou et al.\footnote{\url{https://arxiv.org/abs/2403.03952}} The review file contains 12,845,712 reviews from 7,613,158 users across 710,403 parent products. A parent product groups variants such as different sizes of the same item. The metadata file contains 710,503 records. We used the parent ID to link each review to product information. The reviews cover 1998-10-12 04:07:40 to 2023-09-12 20:49:01.607 UTC. We checked the timestamp unit using Section 2.1 of the dataset paper and the values in the review file. Converting the values from Unix milliseconds gave these dates.
+
+\section{Preprocessing}
+We read the files in batches of 50,000 lines and stored each batch in DuckDB on disk. We limited database queries to 2 GB of memory. Saving progress after each batch allowed the process to continue after an interruption.
+
+We kept reviews with both required IDs and a whole-number rating from 1 to 5. The number of invalid or missing ratings was 1. We used a hash to find possible duplicate records, then compared all fields. This removed 130,590 extra copies. Next, we kept the most recent review for each user and parent product. We gave known dates priority over missing dates. When two dates were equal, we kept the earlier line in the file. This step removed another 25,773 interactions from 23,010 repeated pairs.
+
+We kept the first metadata record for each parent ID. We checked that joining reviews to metadata did not increase the row count. The number of interactions without a match was 0. We treated missing optional text as empty and used only the product fields to build the text.
+
+We applied two rules. Each user needed at least five different products, and each product needed reviews from at least five different users. Removing a user or product can cause others to fall below five. We repeated both checks until the counts stopped changing.
+
+For each remaining product, we combined the title, description, features, category path, and main category in \texttt{combined\_text}. We removed HTML tags, scripts, and styles, converted the text to lowercase, and replaced punctuation with spaces. We used NLTK to identify each word's part of speech and remove common English words. WordNet used the part of speech to find each word's base form. We stored the result in \texttt{cleaned\_text}. Short titles can make a word's role hard to identify. Removing punctuation can also split model numbers. We cleaned the text once per product, removed products with empty text (0 products), and checked both activity rules again.
+
+\begin{table}[t]
+\centering
+\caption{Measured preprocessing counts (parent products).}
+\label{tab:preprocessing}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lrrr}
+\hline
+Stage & Interactions & Users & Products \\
+\hline
+Raw reviews & 12,845,712 & 7,613,158 & 710,403 \\
+Valid IDs and ratings & 12,845,711 & 7,613,157 & 710,403 \\
+Full-record deduplication & 12,715,121 & 7,613,157 & 710,403 \\
+Latest interaction per pair & 12,689,348 & 7,613,157 & 710,403 \\
+Metadata matched & 12,689,348 & 7,613,157 & 710,403 \\
+Preliminary core, pass 1 & 2,474,581 & 324,593 & 215,511 \\
+Preliminary core, pass 2 & 2,099,489 & 290,013 & 91,328 \\
+Preliminary core, pass 3 & 1,884,301 & 235,397 & 87,099 \\
+Preliminary core, pass 4 & 1,842,902 & 232,063 & 79,425 \\
+Preliminary core, pass 5 & 1,813,508 & 225,123 & 78,911 \\
+Preliminary core, pass 6 & 1,807,320 & 224,637 & 77,835 \\
+Preliminary core, pass 7 & 1,802,841 & 223,591 & 77,760 \\
+Preliminary core, pass 8 & 1,801,817 & 223,510 & 77,584 \\
+Preliminary core, pass 9 & 1,801,114 & 223,344 & 77,574 \\
+Preliminary core, pass 10 & 1,800,998 & 223,335 & 77,554 \\
+Preliminary core, pass 11 & 1,800,910 & 223,313 & 77,554 \\
+Preliminary core, pass 12 & 1,800,898 & 223,313 & 77,551 \\
+Preliminary core, pass 13 & 1,800,878 & 223,308 & 77,551 \\
+Preliminary core, pass 14 & 1,800,878 & 223,308 & 77,551 \\
+Nonempty product text & 1,800,878 & 223,308 & 77,551 \\
+Final core, pass 1 & 1,800,878 & 223,308 & 77,551 \\
+Final validated data & 1,800,878 & 223,308 & 77,551 \\
+\hline
+\end{tabular}}
+\end{table}
+
+The final data contain 1,800,878 interactions from 223,308 users across 77,551 products. This represents 14.02\% of the original reviews. The minimum user and product degrees are 5 and 5, respectively. We checked the exported files for valid ratings, unique user--product pairs, and complete product text. We also checked the counts in Table~\ref{tab:preprocessing} against the exported CSV. The 5-core filter uses the full review history before the train/test split. For example, a user's fifth review may occur in the test period but still determine whether the user is included. The same rule selects frequently reviewed products. A chronological split preserves the order of the retained reviews, but this earlier selection can still introduce temporal selection bias.
+
+% Compile from the directory containing report/.
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\columnwidth]{report/figures/rating_distribution.png}
+\caption{Star ratings before and after preprocessing.}
+\label{fig:office-rating-distribution}
+\end{figure}
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\columnwidth]{report/figures/yearly_reviews.png}
+\caption{Annual review counts in UTC. The first and last years have partial coverage.}
+\label{fig:office-yearly-reviews}
+\end{figure}
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\columnwidth]{report/figures/degree_distribution.png}
+\caption{User and product activity before and after filtering.}
+\label{fig:office-degree-distribution}
+\end{figure}
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\columnwidth]{report/figures/product_text_lengths.png}
+\caption{Distribution of cleaned text lengths across retained products.}
+\label{fig:office-product-text-lengths}
+\end{figure}

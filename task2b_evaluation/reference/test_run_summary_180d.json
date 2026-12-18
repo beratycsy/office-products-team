@@ -1,0 +1,125 @@
+{
+  "interactions": 1800878,
+  "users": 223308,
+  "products": 77551,
+  "train_interactions": 1362168,
+  "test_interactions": 438710,
+  "relevant_test_interactions": 372134,
+  "relevant_test_interactions_on_items_absent_from_train": 2166,
+  "eligible_users": 202548,
+  "evaluated_users": 202548,
+  "tfidf_shape": [
+    77551,
+    50000
+  ],
+  "tfidf_nnz": 10648431,
+  "catalog_coverage_content": 0.2011063687122023,
+  "catalog_coverage_definition": "distinct items in the lists of the first 5000 eligible users",
+  "catalog_coverage_all_evaluated_users": 0.816159688463076,
+  "selected_config": "decay180",
+  "config": {
+    "label": "Baseline TF-IDF, half-life 180 d",
+    "ngram_range": [
+      1,
+      2
+    ],
+    "max_features": 50000,
+    "half_life_days": 180
+  },
+  "selection": {
+    "selected_config": "decay180",
+    "rule": "Choose the candidate with the highest validation MAP@5 among those whose paired 95% confidence interval (normal approximation over per-user AP@5 differences) against the baseline lies entirely above zero. Otherwise keep the baseline. No further configurations are added after seeing results.",
+    "decided_at": "2026-11-26T20:34:51"
+  },
+  "tfidf_fit_items": 77145,
+  "tie_break": "score descending, then ascending catalogue row index",
+  "zero_vector_policy": "no list; counted with zero metrics if eligible",
+  "test_set_previously_inspected": true,
+  "baseline_published_results": [
+    {
+      "model": "Random",
+      "Precision@5": 1.974840531627071e-05,
+      "Recall@5": 5.188765260451972e-05,
+      "MAP@5": 2.7538054079910827e-05,
+      "users_evaluated": 202548
+    },
+    {
+      "model": "Popularity",
+      "Precision@5": 0.0024231293323064,
+      "Recall@5": 0.0070720814091841,
+      "MAP@5": 0.004233583589514,
+      "users_evaluated": 202548
+    },
+    {
+      "model": "Content-based (TF-IDF)",
+      "Precision@5": 0.0045312715998183,
+      "Recall@5": 0.0137897621373067,
+      "MAP@5": 0.0077822677971531,
+      "users_evaluated": 202548
+    }
+  ],
+  "baseline_artifact_comparison": {
+    "tfidf_matrix_identical": true,
+    "train_weights_identical": false,
+    "train_seen_identical": true,
+    "index_maps_identical": true,
+    "code_change_only": {
+      "users": 5000,
+      "identical_ordered_lists": 4850,
+      "different_only_among_tied_scores": 150,
+      "other_differences": 0
+    },
+    "sample_users_compared": 5000,
+    "identical_ordered_lists": 1234,
+    "identical_item_sets": 1553
+  },
+  "checks": {
+    "users_with_liked_train_item_checked": 221719,
+    "supported_users_with_5_distinct_unseen": 221719,
+    "zero_vector_profile_users": 0,
+    "users_without_liked_train_item_raise_ValueError": 1589,
+    "unknown_user_raises_KeyError": true,
+    "gui_call_equals_evaluation_list_users": 500,
+    "batch_size_invariance_users": 500
+  },
+  "data": {
+    "interactions.csv": {
+      "sha256": "2924c87a380dd15c2c4709837b483d3211a4476e07916ed8af973db7654ea240",
+      "matches_verified_task1": true
+    },
+    "cleaned_products.csv": {
+      "sha256": "4a05926a27e4bbbd906caaacdf1a35a4f7536d20f998bcb88bf75c455e5f5c14",
+      "matches_verified_task1": true
+    }
+  },
+  "runtime_seconds": {
+    "fit": 24.036298036575317,
+    "Random": 131.9407274723053,
+    "Popularity": 149.6098816394806,
+    "Content-based (TF-IDF, time decay)": 318.07204699516296,
+    "total": 851.4615452289581
+  },
+  "artifact_mb": {
+    "tfidf_vectorizer.joblib": 1.5686454772949219,
+    "tfidf_matrix.npz": 52.50822448730469,
+    "train_weights.npz": 6.618247985839844,
+    "train_seen.npz": 3.6381750106811523,
+    "index_maps.json": 7.850379943847656,
+    "product_display.csv": 18.334959030151367
+  },
+  "tfidf_matrix_in_memory_mb": 81.53691864013672,
+  "environment": {
+    "python": "3.11.7",
+    "numpy": "1.26.4",
+    "pandas": "2.1.4",
+    "scipy": "1.11.4",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0",
+    "matplotlib": "3.8.0",
+    "platform": "Windows-10-10.0.28000-SP0",
+    "processor": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD"
+  },
+  "threads": 4,
+  "seed": 42,
+  "finished_at": "2026-11-26T20:49:30"
+}

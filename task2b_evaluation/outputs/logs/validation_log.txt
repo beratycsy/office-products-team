@@ -1,0 +1,29 @@
+21:20:30  validation started
+21:21:07  prepared: {'train_interactions': 1026532, 'heldout_interactions': 335636, 'relevant_heldout_interactions': 291739, 'relevant_on_items_absent_from_train': 3027, 'eligible_users': 197693, 'train_interactions_rated_2_or_lower': 74020, 'tfidf_fit_items': 75535, 'vocabulary_size': 50000, 'tfidf_nnz': 10646276}
+21:24:20  h180_profile_b0: MAP@5=0.011308 P@5=0.005223 R@5=0.019612 [189s]
+21:24:20  reference gate passed: {'users_identical': True, 'per_user_ap_identical': True, 'users': 197693, 'metrics': {'Precision@5': 0.005223250190952638, 'Recall@5': 0.019611661670094135, 'MAP@5': 0.011308038220877824}}
+21:26:29  random: MAP@5=0.000041 P@5=0.000024 R@5=0.000090 [127s]
+21:28:47  popularity: MAP@5=0.003951 P@5=0.001980 R@5=0.007022 [137s]
+21:31:59  h30_profile_b0: MAP@5=0.011105 P@5=0.005106 R@5=0.019156 [189s]
+21:35:12  h90_profile_b0: MAP@5=0.011231 P@5=0.005164 R@5=0.019358 [189s]
+21:38:24  h365_profile_b0: MAP@5=0.011238 P@5=0.005229 R@5=0.019680 [188s]
+21:41:34  h730_profile_b0: MAP@5=0.011124 P@5=0.005181 R@5=0.019577 [187s]
+21:41:34  stage 1 (half_life): winner = h180_profile_b0
+21:49:30  h180_max_b0: MAP@5=0.011035 P@5=0.005103 R@5=0.019202 [469s]
+21:49:30  h180_top3_b0: MAP@5=0.011321 P@5=0.005214 R@5=0.019589 [469s]
+21:49:30  stage 2 (multi_interest): winner = h180_profile_b0
+21:54:50  h180_profile_b0.1: MAP@5=0.011306 P@5=0.005226 R@5=0.019627 [314s]
+21:54:50  h180_profile_b0.25: MAP@5=0.011282 P@5=0.005216 R@5=0.019588 [314s]
+21:54:50  h180_profile_b0.5: MAP@5=0.011254 P@5=0.005200 R@5=0.019534 [314s]
+21:54:50  stage 3 (negative_feedback): winner = h180_profile_b0
+21:54:50  SELECTED: h180_profile_b0
+22:03:10  popblend_a0.05: MAP@5=0.011917 P@5=0.005469 R@5=0.020469 [497s]
+22:03:10  popblend_a0.1: MAP@5=0.012461 P@5=0.005726 R@5=0.021412 [497s]
+22:03:10  popblend_a0.2: MAP@5=0.013458 P@5=0.006211 R@5=0.023234 [497s]
+22:03:10  popblend_a0.3: MAP@5=0.014535 P@5=0.006680 R@5=0.024979 [497s]
+22:03:10  popblend_a0.5: MAP@5=0.016299 P@5=0.007534 R@5=0.028372 [497s]
+22:08:28  mmr_l1: MAP@5=0.011308 P@5=0.005223 R@5=0.019612 [316s]
+22:08:28  mmr_l0.9: MAP@5=0.011368 P@5=0.005278 R@5=0.019801 [316s]
+22:08:28  mmr_l0.7: MAP@5=0.011310 P@5=0.005283 R@5=0.019828 [316s]
+22:08:28  mmr_l0.5: MAP@5=0.010021 P@5=0.004292 R@5=0.016178 [316s]
+22:08:29  validation finished in 2880s

@@ -1,0 +1,5 @@
+duckdb==2.0.1
+nltk==3.10.4
+matplotlib==3.11.2
+psutil==7.2.2
+beautifulsoup4==4.15.0

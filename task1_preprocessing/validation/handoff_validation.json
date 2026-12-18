@@ -1,0 +1,38 @@
+{
+  "checks": {
+    "same_row_count": true,
+    "all_selected_values_and_order_identical": true,
+    "product_copy_byte_identical": true,
+    "product_keys_unique": true,
+    "all_parent_ids_matched": true,
+    "source_files_unchanged": true
+  },
+  "interaction_rows": 1800878,
+  "product_rows": 77551,
+  "source_fingerprints": {
+    "task1_outputs/cleaned_data.csv": {
+      "size": 7211342411,
+      "mtime_ns": 1795538390642433800,
+      "sha256": "89c9e547c18b11ed88985380596d91466a870544a647eebb23e27556a3095ef6"
+    },
+    "task1_outputs/cleaned_products.csv": {
+      "size": 278507924,
+      "mtime_ns": 1795538391553889500,
+      "sha256": "4a05926a27e4bbbd906caaacdf1a35a4f7536d20f998bcb88bf75c455e5f5c14"
+    }
+  },
+  "files": {
+    "interactions.csv": {
+      "bytes": 106258469,
+      "sha256": "2924c87a380dd15c2c4709837b483d3211a4476e07916ed8af973db7654ea240"
+    },
+    "cleaned_products.csv": {
+      "bytes": 278507924,
+      "sha256": "4a05926a27e4bbbd906caaacdf1a35a4f7536d20f998bcb88bf75c455e5f5c14"
+    },
+    "README.md": {
+      "bytes": 3097,
+      "sha256": "a7e27211544c1c216630e6d53d77d05374d240b09d008e4dd27223f02a1998ca"
+    }
+  }
+}

@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Streamlit local state
+.streamlit/secrets.toml
+
+# Large raw / intermediate data (reproduced by Task 1, not versioned)
+task1_preprocessing/data/interactions.csv
+task1_preprocessing/data/cleaned_products.csv
+task1_preprocessing/.task1_packages/
+task1_extracted/
+
+# Regenerable run caches
+task2b_evaluation/outputs/cache/
+task2b_evaluation/outputs/validation/
+
+# Local temp / archives
+*.tmp
+*.log.tmp
+*.zip

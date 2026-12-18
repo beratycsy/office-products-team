@@ -1,0 +1,5 @@
+model,Precision@5,Recall@5,MAP@5,users_evaluated,source
+Random,1.974840531627071e-05,5.188765260451972e-05,2.7538054079910827e-05,202548,this run
+Popularity,0.0024231293323064168,0.0070720814091841675,0.004233583589514036,202548,this run
+"Content-based, first version (published earlier)",0.0045312715998183,0.0137897621373067,0.0077822677971531,202548,reference/test_run_summary_180d.json (older tie order)
+"Content-based (profile, half-life 180 d)",0.005058554021762743,0.015142057123408898,0.008882714769393485,202548,this run (reproduction of the 180-day result)
