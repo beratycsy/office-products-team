@@ -23,7 +23,7 @@ Group project (Computer Engineering, Ankara Bilim University), completed togethe
 | `task1_preprocessing/` | Preprocessing code, EDA report sections, figures, validation records. Produces `interactions.csv` and `cleaned_products.csv` (not versioned, see below). |
 | `task2a_modeling/` | The model: `recommender.py` (inference, also used by the GUI), `pipeline.py`, `run_final.py`, 15 unit tests, and the exported model in `outputs/artifacts/`. |
 | `task2b_evaluation/` | Evaluation: `protocol.json`, `run_validation.py`, `evaluate_global_holdout.py`, `make_report.py`, the earlier reference results, the LaTeX sections, and all result tables, figures and logs in `outputs/`. |
-| `task3_gui/` | Streamlit app (`app.py`) and its 30 tests. |
+| `task3_gui/` | Streamlit app (`app.py`) and its 39 tests. |
 | `report/` | IEEE report (PDF). |
 | `docs/` | Notes on the parts of Task 2 (`part1_model_and_pipeline.md`: how the model works and where to find it in the code). |
 
@@ -51,11 +51,11 @@ The artifacts in `task2a_modeling/outputs/artifacts/` let the GUI run without tr
 ## Tests
 
 ```powershell
-.\.venv\Scripts\python.exe -m pytest task2a_modeling/test_unit.py -v
-.\.venv\Scripts\python.exe -m pytest task3_gui/tests/test_app.py -v
+.\.venv\Scripts\python.exe -m pytest task2a_modeling/test_unit.py task2a_modeling/test_profile_ranking.py -v
+.\.venv\Scripts\python.exe -m pytest task3_gui/tests -v
 ```
 
-`test_unit.py` has 15 tests. `test_app.py` has 30 tests; 3 of them (profile explanation) are skipped unless the two Task 1 CSV files are present in `task1_preprocessing/data/`.
+`test_unit.py` has 15 tests and `test_profile_ranking.py` has 6. `test_app.py` has 30 tests and `test_ranking_contract.py` has 9 (displayed ranking against the model, Tables VIII and IX against the result files); 3 of them (profile explanation) are skipped unless the two Task 1 CSV files are present in `task1_preprocessing/data/`.
 
 ## Data files (not in the repository)
 
